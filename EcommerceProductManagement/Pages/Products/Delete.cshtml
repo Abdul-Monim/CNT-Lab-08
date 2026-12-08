@@ -1,0 +1,44 @@
+@page "{id:int}"
+@model EcommerceProductManagement.Pages.Products.DeleteModel
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0 text-danger">Delete Product</h1>
+            <a asp-page="Index" class="btn btn-outline-secondary btn-sm">Back to Products</a>
+        </div>
+
+        <div class="card shadow-sm border-danger">
+            <div class="card-body p-4">
+                <p class="mb-3">
+                    Are you sure you want to permanently remove this product?
+                </p>
+
+                <dl class="row bg-light rounded p-3 mb-4">
+                    <dt class="col-sm-4 text-muted">Name</dt>
+                    <dd class="col-sm-8 fw-semibold">@Model.Product.Name</dd>
+
+                    <dt class="col-sm-4 text-muted">Category</dt>
+                    <dd class="col-sm-8">@Model.Product.Category</dd>
+
+                    <dt class="col-sm-4 text-muted">Price</dt>
+                    <dd class="col-sm-8">@Model.Product.Price.ToString("C")</dd>
+
+                    <dt class="col-sm-4 text-muted">Stock</dt>
+                    <dd class="col-sm-8 mb-0">@Model.Product.Stock</dd>
+                </dl>
+
+                <form method="post">
+                    <input type="hidden" asp-for="Product.Id" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+                        <a asp-page="Index" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

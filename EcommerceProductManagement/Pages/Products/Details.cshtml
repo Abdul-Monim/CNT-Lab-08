@@ -1,0 +1,45 @@
+@page "{id:int}"
+@model EcommerceProductManagement.Pages.Products.DetailsModel
+@{
+    ViewData["Title"] = Model.Product.Name;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">Product Details</h1>
+            <a asp-page="Index" class="btn btn-outline-secondary btn-sm">Back to Products</a>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                    <div>
+                        <h2 class="h4 fw-bold mb-1">@Model.Product.Name</h2>
+                        <span class="badge bg-light text-dark border">@Model.Product.Category</span>
+                    </div>
+                    <span class="fs-4 fw-bold text-primary">@Model.Product.Price.ToString("C")</span>
+                </div>
+
+                <hr />
+
+                <dl class="row mb-0">
+                    <dt class="col-sm-3 text-muted">Stock</dt>
+                    <dd class="col-sm-9">@Model.Product.Stock</dd>
+
+                    <dt class="col-sm-3 text-muted">Description</dt>
+                    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Product.Description) ? "No description provided." : Model.Product.Description)</dd>
+
+                    <dt class="col-sm-3 text-muted">Created On (UTC)</dt>
+                    <dd class="col-sm-9">@Model.Product.CreatedAt.ToString("yyyy-MM-dd HH:mm")</dd>
+                </dl>
+
+                <div class="d-flex gap-2 mt-4">
+                    <a asp-page="Edit" asp-route-id="@Model.Product.Id" class="btn btn-primary">Edit</a>
+                    <a asp-page="Delete" asp-route-id="@Model.Product.Id" class="btn btn-outline-danger">Delete</a>
+                    <a asp-page="Index" class="btn btn-outline-secondary ms-auto">Back to List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

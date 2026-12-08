@@ -1,0 +1,55 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="p-4 p-md-5 mb-4 bg-white rounded-3 shadow-sm border">
+    <div class="col-lg-8">
+        <h1 class="display-6 fw-bold mb-2">E-Commerce Product Management</h1>
+        <p class="lead text-secondary mb-4">
+            Add, edit, view, and manage your store's product inventory backed by SQL Server and ADO.NET.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-page="/Products/Index" class="btn btn-primary btn-lg">Manage Products</a>
+            <a asp-page="/Products/Create" class="btn btn-outline-secondary btn-lg">Add New Product</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold">Total Products</div>
+                <div class="fs-2 fw-bold mt-1">@Model.TotalProducts</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold">Units in Stock</div>
+                <div class="fs-2 fw-bold mt-1">@Model.TotalStock</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold">Average Price</div>
+                <div class="fs-2 fw-bold mt-1">@Model.AveragePrice.ToString("C")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold">Low Stock (&le; 5)</div>
+                <div class="fs-2 fw-bold mt-1 @(Model.LowStockCount > 0 ? "text-warning" : "text-success")">
+                    @Model.LowStockCount
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
